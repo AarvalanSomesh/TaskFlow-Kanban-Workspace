@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow – Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>TaskFlow</h1>
+    <form id="task-form" class="task-form">
+      <input id="task-title" type="text" placeholder="New task title" aria-label="Task title">
+      <input id="task-due" type="date" aria-label="Due date">
+      <select id="task-priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit">Add task</button>
+    </form>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+      <select id="filter-priority" aria-label="Filter by priority">
+        <option value="all">All priorities</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button id="import-btn" type="button">Import sample tasks</button>
+      <button id="clear-btn" type="button" class="danger">Clear board</button>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+
+  <div class="progress" aria-label="Completion progress"><div id="progress-bar"></div></div>
+  <p class="progress-text" id="progress-text">0% done</p>
+
+  <main class="board" id="board">
+    <section class="column" data-status="todo">
+      <h2>To Do <span class="count">(0)</span></h2>
+      <div class="card-list"></div>
+    </section>
+    <section class="column" data-status="doing">
+      <h2>In Progress <span class="count">(0)</span></h2>
+      <div class="card-list"></div>
+    </section>
+    <section class="column" data-status="done">
+      <h2>Done <span class="count">(0)</span></h2>
+      <div class="card-list"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
